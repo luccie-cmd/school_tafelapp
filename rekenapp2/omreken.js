@@ -15,7 +15,7 @@ let rechterEenheid;
 function onClick(submitName) {
     if (submitName == "nieuwButton") {
         if (lengteSelector.selectedIndex !== 0) {
-            alert("FUCK YOU WE DO NOT SUPPORT IT\n");
+            console.error("WE DO NOT SUPPORT IT\n");
             return;
         }
         linkerEenheid = Math.floor(Math.random() * eenHeden.length);
@@ -28,17 +28,18 @@ function onClick(submitName) {
         const userInput = Number(naarInput.value);
         console.log("Correct: ", correctValue, typeof(correctValue), "Given: ", userInput, typeof(userInput));
         if (correctValue * 1 !== correctValue * 1) {
-            alert("CODE BETTER\n");
+            console.error("CODE BETTER\n");
             return;
         }
         if (userInput * 1 !== userInput * 1) {
-            alert("ANSWER BETTER\n");
+            console.error("ANSWER BETTER\n");
             return;
         }
         if (correctValue === userInput) {
             console.log("Yess\n");
+        } else {
+            console.log("Noooo\n");
         }
-        // vanInput.value
     }
 }
 
