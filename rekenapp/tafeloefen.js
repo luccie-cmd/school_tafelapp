@@ -103,7 +103,7 @@ function checkAntwoord() {
     const antwoordInput = document.getElementById('antwoordInput');
     const tafelResultaat = document.getElementById('tafelResultaat');
     if (antwoordInput.value * 1 !== antwoordInput.value * 1) {
-        tafelResultaat.innerHTML += 'Voer een geldig getal in.';
+        tafelResultaat.insertAdjacentHTML('beforeend', 'Voer een geldig getal in. ');
         return;
     }
     const num = antwoordInput.value;
