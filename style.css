@@ -1,0 +1,137 @@
+/* Dark theme based on the "Tomorrow Night Blue" colour scheme */
+:root {
+    --tnb-bg: #1a3d6e;
+    --tnb-bg-dark: #15345f;
+    --tnb-bg-darker: #102a4f;
+    --tnb-line: #2a5089;
+    --tnb-selection: #3562a3;
+    --tnb-fg: #ffffff;
+    --tnb-comment: #a3b4dd;
+    --tnb-red: #ff9da4;
+    --tnb-yellow: #ffeead;
+    --tnb-green: #d1f1a9;
+    --tnb-blue: #bbdaff;
+}
+
+body {
+    background-color: var(--tnb-bg);
+    color: var(--tnb-fg);
+}
+
+::selection {
+    background-color: var(--tnb-selection);
+}
+
+a {
+    color: var(--tnb-blue);
+}
+
+.text-muted {
+    color: var(--tnb-comment) !important;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--tnb-bg-darker);
+    border-bottom: 1px solid var(--tnb-line);
+}
+
+.navbar-dark .navbar-brand {
+    color: var(--tnb-yellow);
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: var(--tnb-blue);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus {
+    color: var(--tnb-fg);
+}
+
+/* Cards and lists */
+.card {
+    background-color: var(--tnb-bg-dark);
+    border-color: var(--tnb-line);
+}
+
+.card-header,
+.card-footer {
+    background-color: var(--tnb-bg-darker);
+    border-color: var(--tnb-line);
+    color: var(--tnb-blue);
+}
+
+.list-group-item {
+    background-color: var(--tnb-bg-dark);
+    border-color: var(--tnb-line);
+    color: var(--tnb-fg);
+}
+
+/* Form fields */
+.form-control,
+.form-select {
+    background-color: var(--tnb-bg);
+    border-color: var(--tnb-selection);
+    color: var(--tnb-fg);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--tnb-bg);
+    border-color: var(--tnb-blue);
+    color: var(--tnb-fg);
+    box-shadow: 0 0 0 0.25rem rgba(187, 218, 255, 0.25);
+}
+
+.form-control::placeholder {
+    color: var(--tnb-comment);
+}
+
+.form-control:disabled {
+    background-color: var(--tnb-line);
+    color: var(--tnb-comment);
+}
+
+/* Light arrow so it stays visible on the dark select */
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23bbdaff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.form-select option {
+    background-color: var(--tnb-bg-dark);
+    color: var(--tnb-fg);
+}
+
+.input-group-text {
+    background-color: var(--tnb-line);
+    border-color: var(--tnb-selection);
+    color: var(--tnb-blue);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--tnb-blue);
+    border-color: var(--tnb-blue);
+    color: var(--tnb-bg);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--tnb-fg);
+    border-color: var(--tnb-fg);
+    color: var(--tnb-bg);
+}
+
+.btn-success {
+    background-color: var(--tnb-green);
+    border-color: var(--tnb-green);
+    color: var(--tnb-bg);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background-color: #e4f8cb;
+    border-color: #e4f8cb;
+    color: var(--tnb-bg);
+}

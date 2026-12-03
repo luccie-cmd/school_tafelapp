@@ -9,7 +9,7 @@ function voegDatumToe() {
 
 function getNavBar() {
     const navBar = document.createElement('nav');
-    navBar.className = 'navbar navbar-expand-lg navbar-light bg-light';
+    navBar.className = 'navbar navbar-expand-lg navbar-dark';
     navBar.innerHTML = `
         <div class="container-fluid">
             <a class="navbar-brand" href="/index.html">Tafel App</a>
