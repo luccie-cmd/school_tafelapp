@@ -119,7 +119,7 @@ function checkAntwoord() {
         tafelResultaat.innerHTML = '<h1>Goed gedaan!</h1>';
         shouldChange = true;
     } else {
-        tafelResultaat.innerHTML += '<h1>Krijg de tering doe het eens goed, zo lastig is het niet!</h1>';
+        tafelResultaat.innerHTML += '<h1>Niet helemaal juist</h1>';
     }
     setTimeout(oefenTafel, 2000);
 }
