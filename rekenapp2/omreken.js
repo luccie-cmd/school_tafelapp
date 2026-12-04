@@ -17,6 +17,7 @@ function setLeftRightEenheid(vanValue) {
     vanLeftSpanEenheid.innerHTML = eenHeden[linkerEenheid];
     vanRightSpanEenheid.innerHTML = eenHeden[rechterEenheid];
     vanInput.value = vanValue;
+    naarInput.value = "";
     omrekenResultaat.innerHTML = "";
 }
 
