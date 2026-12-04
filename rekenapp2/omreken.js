@@ -5,6 +5,7 @@ const naarInput = document.getElementById("naarInput");
 const form = document.getElementById("omrekenForm");
 const nieuwButton = document.getElementById("nieuwButton");
 const lengteSelector = document.getElementById("dimensieSelect");
+const omrekenResultaat = document.getElementById("omrekenResultaat");
 
 const eenHeden = ["mm", "cm", "dm", "m", "dam", "hm", "km"];
 const maxValue = 100;
@@ -12,34 +13,49 @@ const maxValue = 100;
 let linkerEenheid;
 let rechterEenheid;
 
+function setLeftRightEenheid(vanValue) {
+    vanLeftSpanEenheid.innerHTML = eenHeden[linkerEenheid];
+    vanRightSpanEenheid.innerHTML = eenHeden[rechterEenheid];
+    vanInput.value = vanValue;
+    omrekenResultaat.innerHTML = "";
+}
+
+function generateNewValues() {
+    linkerEenheid = Math.floor(Math.random() * eenHeden.length);
+    rechterEenheid = Math.floor(Math.random() * eenHeden.length);
+    return (Math.random() * maxValue).toFixed(2);
+}
+
 function onClick(submitName) {
     if (submitName == "nieuwButton") {
         if (lengteSelector.selectedIndex !== 0) {
             console.error("WE DO NOT SUPPORT IT\n");
             return;
         }
-        linkerEenheid = Math.floor(Math.random() * eenHeden.length);
-        rechterEenheid = Math.floor(Math.random() * eenHeden.length);
-        vanLeftSpanEenheid.innerHTML = eenHeden[linkerEenheid];
-        vanRightSpanEenheid.innerHTML = eenHeden[rechterEenheid];
-        vanInput.value = (Math.random() * maxValue).toFixed(2);
+        const vanVal = generateNewValues();
+        setLeftRightEenheid(vanVal);
     } else if (submitName == "checkButton") {
-        const correctValue = Number((Number(vanInput.value) * Math.pow(10, linkerEenheid - rechterEenheid)).toFixed(3));
+        const correctValue = Number((Number(vanInput.value) * Math.pow(10, linkerEenheid - rechterEenheid)).toFixed(10));
         const userInput = Number(naarInput.value);
-        console.log("Correct: ", correctValue, typeof(correctValue), "Given: ", userInput, typeof(userInput));
+        console.log("Correct: ", correctValue, typeof (correctValue), "Given: ", userInput, typeof (userInput));
         if (correctValue * 1 !== correctValue * 1) {
-            console.error("CODE BETTER\n");
             return;
         }
         if (userInput * 1 !== userInput * 1) {
             console.error("ANSWER BETTER\n");
             return;
         }
+        let result = "";
+        let vanVal = vanInput.value;
         if (correctValue === userInput) {
-            console.log("Yess\n");
+            result = "<h1>Helemaal correct!</h1>";
+            vanVal = generateNewValues();
+            shouldClear = true;
         } else {
-            console.log("Noooo\n");
+            result = "<h1>Nog niet juist</h1>";
         }
+        omrekenResultaat.innerHTML = result;
+        setTimeout(setLeftRightEenheid, 2000, vanVal);
     }
 }
 
