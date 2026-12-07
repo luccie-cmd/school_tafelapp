@@ -67,3 +67,7 @@ form.addEventListener("submit", (event) => {
 nieuwButton.addEventListener("click", () => {
     onClick("nieuwButton");
 });
+document.addEventListener('DOMContentLoaded', function () {
+    const vanVal = generateNewValues();
+    setLeftRightEenheid(vanVal);
+});
