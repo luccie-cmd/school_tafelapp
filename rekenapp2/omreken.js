@@ -38,7 +38,7 @@ function onClick(submitName) {
         setLeftRightEenheid(vanVal);
     } else if (submitName == "checkButton") {
         const userInput = Number(naarInput.value);
-        console.log("Correct: ", correctValue, typeof (correctValue), "Given: ", userInput, typeof (userInput));
+        // console.log("Correct: ", correctValue, typeof (correctValue), "Given: ", userInput, typeof (userInput));
         if (correctValue * 1 !== correctValue * 1) {
             return;
         }
