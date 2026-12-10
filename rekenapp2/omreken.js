@@ -12,13 +12,18 @@ const maxValue = 100;
 
 let linkerEenheid;
 let rechterEenheid;
+let correctValue;
 
 function setLeftRightEenheid(vanValue) {
-    vanLeftSpanEenheid.innerHTML = eenHeden[linkerEenheid];
-    vanRightSpanEenheid.innerHTML = eenHeden[rechterEenheid];
+    const dim = lengteSelector.selectedIndex + 1;
+    const macht = dim > 1 ? `<sup>${dim}</sup>` : "";
+    vanLeftSpanEenheid.innerHTML = `${eenHeden[linkerEenheid]}${macht}`;
+    vanRightSpanEenheid.innerHTML = `${eenHeden[rechterEenheid]}${macht}`;
     vanInput.value = vanValue;
     naarInput.value = "";
     omrekenResultaat.innerHTML = "";
+    const dimension = lengteSelector.selectedIndex + 1;
+    correctValue = Number((Number(vanValue) * Math.pow(10, (linkerEenheid - rechterEenheid) * dimension)).toFixed(18));
 }
 
 function generateNewValues() {
@@ -29,14 +34,9 @@ function generateNewValues() {
 
 function onClick(submitName) {
     if (submitName == "nieuwButton") {
-        if (lengteSelector.selectedIndex !== 0) {
-            console.error("WE DO NOT SUPPORT IT\n");
-            return;
-        }
         const vanVal = generateNewValues();
         setLeftRightEenheid(vanVal);
     } else if (submitName == "checkButton") {
-        const correctValue = Number((Number(vanInput.value) * Math.pow(10, linkerEenheid - rechterEenheid)).toFixed(10));
         const userInput = Number(naarInput.value);
         console.log("Correct: ", correctValue, typeof (correctValue), "Given: ", userInput, typeof (userInput));
         if (correctValue * 1 !== correctValue * 1) {
@@ -51,7 +51,6 @@ function onClick(submitName) {
         if (correctValue === userInput) {
             result = "<h1>Helemaal correct!</h1>";
             vanVal = generateNewValues();
-            shouldClear = true;
         } else {
             result = "<h1>Nog niet juist</h1>";
         }
@@ -67,7 +66,11 @@ form.addEventListener("submit", (event) => {
 nieuwButton.addEventListener("click", () => {
     onClick("nieuwButton");
 });
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', () => {
     const vanVal = generateNewValues();
     setLeftRightEenheid(vanVal);
 });
+lengteSelector.addEventListener("change", () => {
+    const vanVal = generateNewValues();
+    setLeftRightEenheid(vanVal);
+})
